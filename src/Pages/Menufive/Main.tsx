@@ -1,0 +1,44 @@
+import React, { useState } from 'react'
+// import Preloader from '../Globe/Preloader'
+import Header from '../Globe/Header'
+import Hiddennavbar from '../Globe/Hiddennavbar'
+import Hiddenbar from '../Globe/Hiddenbar'
+import Innerbanner from '../Globe/Innerbanner'
+import First from './First'
+import Second from './Second'
+import Reservation from '../Home/Resvation'
+import Footer from '../Globe/Footer'
+import bannerImage2 from '../../assets/images/background/banner-image-2.jpg';
+import Scrolltop from '../Globe/scrolltop'
+const Main = () => {
+  const [isHiddenbarVisible, setIsHiddenbarVisible] = useState(false);
+
+  const openHiddenbar = () => 
+    setIsHiddenbarVisible(true);
+  ;
+
+  const closeHiddenbar = () => 
+    setIsHiddenbarVisible(false);
+  ;
+  return (
+    <>
+    <div className="page-wrapper">
+    {/* <Preloader/> */}
+    <Header toggleHiddenbar={openHiddenbar}   />
+    <div className="menu-backdrop"></div>
+    <Hiddennavbar/>
+    <div className="info-back-drop"></div>s
+    {isHiddenbarVisible && <Hiddenbar onClose={closeHiddenbar} />}
+    <Innerbanner title="Menu Style 1" bannerImage={bannerImage2} />
+    <First/>
+    <Second/>
+   
+    <Reservation/>
+    <Footer />
+    <Scrolltop />
+    </div>
+    </>
+  )
+}
+
+export default Main   
